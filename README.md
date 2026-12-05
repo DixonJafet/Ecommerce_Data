@@ -47,27 +47,6 @@ The Glue job performs a full refresh of the configured tables: it truncates each
 
 ---
 
-## Project Structure
-
-```text
-.
-├── raw/                         # Source CSV datasets
-├── data_cleaning.py             # AWS Glue / PySpark ingestion job
-├── Ecommerce_query.sql          # Snowflake setup and SQL statements
-├── dbt/
-│   └── models/
-│       ├── staging/             # Source cleanup and standardization
-│       ├── intermediate/        # Reusable aggregations
-│       ├── facts/               # Order and order-item facts
-│       ├── dimensions/          # Customer, date, product, seller dimensions
-│       └── sources.yml          # Snowflake source definitions
-├── terraform-snowpipe/          # Terraform infrastructure definitions
-└── BI/
-    └── ecommerce_bi.pbix        # Power BI report
-```
-
----
-
 ## Analytics Models
 
 The dbt models include:
@@ -79,9 +58,7 @@ The dbt models include:
 
 ---
 
-## Getting Started
-
-### Prerequisites
+## Prerequisites
 
 - Access to AWS and Snowflake
 - Terraform
@@ -89,20 +66,6 @@ The dbt models include:
 - dbt configured to connect to Snowflake
 - Power BI Desktop to open the report
 
-### Configure and run
-
-1. Review the AWS and Snowflake settings in the Glue job, SQL scripts, and Terraform configuration. Values may need to be updated for your environment.
-2. Configure credentials and secrets using secure storage. Do not put credentials in source code or commit local secret files.
-3. Review the Terraform plan before provisioning the infrastructure in `terraform-snowpipe/`.
-4. Upload the source CSV files from `raw/` to the S3 location expected by the Glue job.
-5. Run the Glue job to clean and load the source tables into Snowflake.
-6. Configure dbt for the Snowflake connection and run the models.
-7. Open `BI/ecommerce_bi.pbix` in Power BI Desktop and configure its data connection if needed.
-
 See `Ecommerce_query.sql` for the Snowflake database, schema, table, stage, and pipe SQL definitions.
 
 ---
-
-## Security
-
-Never publish private keys, credentials, populated Terraform variable files, or Terraform state files. Use secure secret storage and environment-specific configuration for deployments.
