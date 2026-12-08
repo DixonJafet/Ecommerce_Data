@@ -4,6 +4,18 @@ An end-to-end analytics project built on Olist e-commerce data. 📊 The project
 
 ---
 
+## 🎥 Project Video
+
+[Watch the E-commerce Data Analytics project video](https://www.youtube.com/watch?v=nOuqbzkKhcU)
+
+---
+
+## 📊 Power BI Dashboard
+
+[Open the E-commerce Data Analytics dashboard](https://app.powerbi.com/view?r=eyJrIjoiNGVmYzBkZGItNzY4OS00MjU2LWE2MTEtNTE2NzJkOWI0ZDQ5IiwidCI6IjRhYmVmM2RjLWU2OTItNGRjOC05MmViLTkxNGExZjdjMmIyMSIsImMiOjZ9)
+
+---
+
 ## 📋 Overview
 
 The pipeline brings together cloud data ingestion, warehouse modeling, and business intelligence:
